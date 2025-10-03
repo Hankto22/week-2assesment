@@ -1,0 +1,241 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Rubik', sans-serif;
+  background: hsl(226, 43%, 10%);
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 220px;
+  gap: 30px;
+  width: 90%;
+  max-width: 1100px;
+}
+
+/* Profile Card */
+.profile {
+  grid-row: span 2;
+  background: hsl(235, 46%, 20%);
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.profile-top {
+  background: hsl(246, 80%, 60%);
+  border-radius: 15px;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.profile img {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  margin-bottom: 20px;
+}
+
+.profile p {
+  font-size: 14px;
+  color: hsl(236, 100%, 87%);
+}
+
+.profile h2 {
+  font-size: 28px;
+  font-weight: 300;
+}
+
+.time-options {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 20px;
+}
+
+.time-options span {
+  cursor: pointer;
+  color: hsl(236, 100%, 87%);
+}
+
+.time-options span.active,
+.time-options span:hover {
+  color: #fff;
+}
+
+/* Cards */
+.card {
+  position: relative;
+  border-radius: 15px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 20px;
+  width: 80px;
+  height: 80px;
+  background-repeat: no-repeat;
+  background-position: top right;
+  opacity: 0.4;
+}
+
+.card > .content {
+  background: hsl(235, 46%, 20%);
+  border-radius: 15px;
+  padding: 25px;
+  width: 100%;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card h3 {
+  font-size: 18px;
+}
+
+.card .hours {
+  font-size: 42px;
+  margin-top: 15px;
+  font-weight: 300;
+}
+
+.card .last-week {
+  font-size: 14px;
+  color: hsl(236, 100%, 87%);
+}
+
+/* Colors & Icons */
+.work {
+  background: hsl(15, 100%, 70%);
+}
+.work::before {
+  background-image: url("images/icon-work.svg");
+}
+
+.play {
+  background: hsl(195, 74%, 62%);
+}
+.play::before {
+  background-image: url("images/icon-play.svg");
+}
+
+.study {
+  background: hsl(348, 100%, 68%);
+}
+.study::before {
+  background-image: url("images/icon-study.svg");
+}
+
+.exercise {
+  background: hsl(145, 58%, 55%);
+}
+.exercise::before {
+  background-image: url("images/icon-exercise.svg");
+}
+
+.social {
+  background: hsl(264, 64%, 52%);
+}
+.social::before {
+  background-image: url("images/icon-social.svg");
+}
+
+.self-care {
+  background: hsl(43, 84%, 65%);
+}
+.self-care::before {
+  background-image: url("images/icon-self-care.svg");
+}
+@media (max-width: 600px) {
+  .container {
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+    gap: 20px;
+  }
+
+  .profile {
+    grid-row: auto;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .profile-top {
+    flex-direction: row;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .profile img {
+    margin-bottom: 0;
+    margin-right: 15px;
+  }
+
+  .time-options {
+    flex-direction: row;
+    justify-content: space-around;
+    padding: 15px;
+  }
+
+  .card {
+    height: auto;
+  }
+
+  .card::before {
+    width: 60px;
+    height: 60px;
+    right: 10px;
+  }
+
+  .card .hours {
+    font-size: 32px;
+  }
+}
+@media (min-width: 601px) and (max-width: 1024px) {
+  .container {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 220px;
+    gap: 25px;
+  }
+
+  .profile {
+    grid-row: span 1;
+  }
+
+  .card::before {
+    width: 70px;
+    height: 70px;
+  }
+
+  .card .hours {
+    font-size: 36px;
+  }
+}
+
+
